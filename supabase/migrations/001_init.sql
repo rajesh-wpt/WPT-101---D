@@ -378,4 +378,4 @@ to authenticated;
 -- ---------------------------------------------------------------------
 alter publication supabase_realtime add table public.notes, public.checklist_items;
 
-commit;
+commit;git 

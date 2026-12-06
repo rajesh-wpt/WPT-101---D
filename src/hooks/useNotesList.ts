@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 
+import { useSession } from '@/hooks/useSession';
 import { MSG } from '@/lib/errors';
 import { onNotesChanged } from '@/lib/events';
 import { channelName, supabase } from '@/lib/supabase';
-import { useSession } from '@/hooks/useSession';
 import type { Note, NoteListItem } from '@/types';
 
 type Row = Note & { checklist_items?: { text: string; done: boolean; created_at: string }[] };
