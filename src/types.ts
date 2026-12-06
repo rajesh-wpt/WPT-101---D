@@ -15,7 +15,6 @@ export type Note = {
   updated_at: string;
 };
 
-// A note in the list, with the one line shown under its title
 export type NoteListItem = Note & { preview: string };
 
 export type ChecklistItem = {
@@ -28,5 +27,4 @@ export type ChecklistItem = {
   created_at: string;
 };
 
-// idle = new note, nothing saved yet
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'offline' | 'error';

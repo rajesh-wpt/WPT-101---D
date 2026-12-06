@@ -6,7 +6,6 @@ import { notifyNotesChanged } from '@/lib/events';
 import { channelName, supabase } from '@/lib/supabase';
 import type { ChecklistItem } from '@/types';
 
-// Unticked items first (oldest first), then ticked items (oldest first)
 export function sortItems(items: ChecklistItem[]): ChecklistItem[] {
   return [...items].sort((a, b) => {
     if (a.done !== b.done) return a.done ? 1 : -1;
@@ -14,8 +13,6 @@ export function sortItems(items: ChecklistItem[]): ChecklistItem[] {
   });
 }
 
-// noteId is null for a new checklist that is not saved yet.
-// ensureCreated saves the checklist first when the first item is added.
 export function useChecklist(noteId: string | null, ensureCreated: () => Promise<string>) {
   const [items, setItems] = useState<ChecklistItem[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +33,6 @@ export function useChecklist(noteId: string | null, ensureCreated: () => Promise
         .eq('note_id', noteId)
         .order('created_at');
       if (!active || loadError || !data) return;
-      // Keep items this screen added while the list was loading
       setItems((prev) => {
         const byId = new Map((data as ChecklistItem[]).map((i) => [i.id, i]));
         for (const p of prev) if (!byId.has(p.id) && addedHere.current.has(p.id)) byId.set(p.id, p);
@@ -72,7 +68,6 @@ export function useChecklist(noteId: string | null, ensureCreated: () => Promise
     };
   }, [noteId, upsert]);
 
-  // Returns true when the item was added
   const addItem = useCallback(
     async (text: string): Promise<boolean> => {
       const clean = text.trim();

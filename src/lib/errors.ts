@@ -1,5 +1,3 @@
-// Every message the user can see (Design File v1.0, section 10).
-// Never show any other error text to users.
 export const MSG = {
   badEmail: 'Enter a valid email',
   shortPassword: 'Password must be at least 6 characters',
@@ -62,7 +60,6 @@ export function isNetworkError(err: unknown): boolean {
   );
 }
 
-// Login / sign-up errors
 export function authErrorMessage(err: unknown): string {
   const t = textOf(err).toLowerCase();
   if (isNetworkError(err)) return MSG.connectFailed;
@@ -75,7 +72,6 @@ export function authErrorMessage(err: unknown): string {
   return MSG.connectFailed;
 }
 
-// Adding / ticking / removing checklist items
 export function itemErrorMessage(err: unknown): string {
   const code = serverCode(err);
   if (code === 'LIST_FULL') return MSG.listFull;

@@ -15,7 +15,6 @@ function goBack() {
   else router.replace('/');
 }
 
-// P15 · About (phone) / centred card (wide screens)
 export default function AboutScreen() {
   const { width } = useWindowDimensions();
   const wide = width >= WIDE_BREAKPOINT;

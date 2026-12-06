@@ -7,7 +7,6 @@ export function guestLink(code: string): string {
   return `${WEB_URL}/guest?code=${code}`;
 }
 
-// Opening the share screen turns sharing on (or shows the code it already has)
 export function useSharing(noteId: string) {
   const [title, setTitle] = useState('');
   const [code, setCode] = useState<string | null>(null);
@@ -35,7 +34,6 @@ export function useSharing(noteId: string) {
     };
   }, [noteId]);
 
-  // Returns true when sharing is off
   const stop = useCallback(async (): Promise<boolean> => {
     const { error: stopError } = await supabase.rpc('stop_sharing', { p_note_id: noteId });
     if (stopError) {

@@ -4,13 +4,12 @@ import { StyleSheet, Text, View } from 'react-native';
 import { colors } from '@/constants/theme';
 
 type Props = {
-  top: ReactNode; // top bar
-  list: ReactNode; // left column (notes list)
-  footer: ReactNode; // bottom of the left column (WPT footer)
-  detail: ReactNode | null; // right side (open note), or null
+  top: ReactNode;
+  list: ReactNode;
+  footer: ReactNode;
+  detail: ReactNode | null;
 };
 
-// Web / projector layout, 900 px or wider (W1, W2)
 export function SplitView({ top, list, footer, detail }: Props) {
   return (
     <View style={styles.page}>

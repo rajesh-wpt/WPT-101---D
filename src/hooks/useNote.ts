@@ -9,8 +9,8 @@ import type { Note, NoteType, SaveStatus } from '@/types';
 
 type Fields = { title: string; body: string; colour: NoteColour; pinned: boolean };
 
-const SAVE_DELAY = 1000; // save 1 second after typing stops
-const RETRY_DELAY = 5000; // offline: try again every 5 seconds
+const SAVE_DELAY = 1000;
+const RETRY_DELAY = 5000;
 
 function blankNote(type: NoteType): Note {
   return {
@@ -39,7 +39,6 @@ function hasContent(n: Note): boolean {
   return n.title.trim() !== '' || n.body.trim() !== '';
 }
 
-// id = a note id, or 'new'. type is used only for a new note.
 export function useNote(id: string, type: NoteType = 'text') {
   const isNew = id === 'new';
   const [note, setNote] = useState<Note | null>(isNew ? blankNote(type) : null);
@@ -49,8 +48,8 @@ export function useNote(id: string, type: NoteType = 'text') {
   const [status, setStatus] = useState<SaveStatus>('idle');
   const [deletedElsewhere, setDeletedElsewhere] = useState(false);
 
-  const noteRef = useRef<Note | null>(note); // what the user sees now
-  const savedRef = useRef<Fields | null>(null); // what the database has
+  const noteRef = useRef<Note | null>(note);
+  const savedRef = useRef<Fields | null>(null);
   const idRef = useRef<string | null>(noteId);
   const creatingRef = useRef<Promise<string> | null>(null);
   const savingRef = useRef(false);
@@ -80,7 +79,6 @@ export function useNote(id: string, type: NoteType = 'text') {
     return !sameFields(fieldsOf(local), savedRef.current);
   }, []);
 
-  // Creates the note in the database (once) and returns its id
   const ensureCreated = useCallback(async (): Promise<string> => {
     if (idRef.current) return idRef.current;
     if (!creatingRef.current) {
@@ -139,7 +137,6 @@ export function useNote(id: string, type: NoteType = 'text') {
       setStatus(isNetworkError(e) ? 'offline' : 'error');
       if (retryTimer.current) clearTimeout(retryTimer.current);
       retryTimer.current = null;
-      // Keep trying only while the note is open
       if (mountedRef.current) {
         retryTimer.current = setTimeout(() => {
           void saveRef.current();
@@ -170,7 +167,6 @@ export function useNote(id: string, type: NoteType = 'text') {
       const current = noteRef.current;
       if (!current || deletingRef.current) return;
       setLocal({ ...current, ...patch });
-      // A new note is saved only after something is typed
       if (!idRef.current && !hasContent(noteRef.current as Note)) return;
       scheduleSave(delay);
     },
@@ -182,7 +178,6 @@ export function useNote(id: string, type: NoteType = 'text') {
   const setPinned = useCallback((p: boolean) => update({ pinned: p }, 0), [update]);
   const setColour = useCallback((c: NoteColour) => update({ colour: c }, 0), [update]);
 
-  // Save straight away (used when leaving the note)
   const flush = useCallback(async () => {
     await saveRef.current();
   }, []);
@@ -201,7 +196,6 @@ export function useNote(id: string, type: NoteType = 'text') {
     notifyNotesChanged();
   }, [clearTimers]);
 
-  // Open an existing note
   useEffect(() => {
     if (isNew) return;
     let active = true;
@@ -223,7 +217,6 @@ export function useNote(id: string, type: NoteType = 'text') {
     };
   }, [id, isNew, setLocal]);
 
-  // Live updates for this note
   useEffect(() => {
     if (!noteId) return;
     const channel = supabase
@@ -232,7 +225,6 @@ export function useNote(id: string, type: NoteType = 'text') {
         const remote = payload.new as Note;
         const current = noteRef.current;
         if (!current) return;
-        // While the user is typing or a save is pending, keep their text (cursor never jumps)
         if (isDirty() || savingRef.current || saveTimer.current) {
           setLocal({ ...current, updated_at: remote.updated_at, share_code: remote.share_code });
           return;
@@ -252,7 +244,6 @@ export function useNote(id: string, type: NoteType = 'text') {
     };
   }, [noteId, isDirty, setLocal, clearTimers]);
 
-  // Leaving the screen: save anything not saved yet
   useEffect(() => {
     mountedRef.current = true;
     return () => {

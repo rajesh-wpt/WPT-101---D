@@ -4,8 +4,8 @@ import { createContext, type ReactNode, useContext, useEffect, useState } from '
 import { supabase } from '@/lib/supabase';
 
 type SessionState = {
-  loading: boolean; // true until the saved login has been read
-  isOwner: boolean; // signed in with email + password (not a guest)
+  loading: boolean;
+  isOwner: boolean;
   userId: string | null;
   session: Session | null;
 };

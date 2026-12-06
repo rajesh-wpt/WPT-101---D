@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LIMITS } from '@/constants/theme';
 import { itemErrorMessage, serverCode } from '@/lib/errors';
 import { channelName, supabase } from '@/lib/supabase';
-import { sortItems } from '@/hooks/useChecklist';
+import { sortItems } from './useChecklist';
 import type { ChecklistItem } from '@/types';
 
 const NAME_KEY = 'wpt101d_guest_name';
@@ -39,7 +39,6 @@ export function useGuestList(code: string) {
         return;
       }
 
-      // 1. Sign in as a guest (behind the scenes) if nobody is signed in
       const { data: sessionData } = await supabase.auth.getSession();
       let userId = sessionData.session?.user.id ?? null;
       if (!userId) {
@@ -53,7 +52,6 @@ export function useGuestList(code: string) {
       if (!active) return;
       setMyId(userId);
 
-      // 2. Join the shared list
       const { data: noteId, error: joinError } = await supabase.rpc('join_shared_list', { p_code: clean });
       if (!active) return;
       if (joinError || !noteId) {
@@ -62,7 +60,6 @@ export function useGuestList(code: string) {
       }
       noteIdRef.current = noteId as string;
 
-      // 3. Load the title and items
       const load = async () => {
         const id = noteIdRef.current as string;
         const [noteResult, itemsResult] = await Promise.all([
@@ -79,7 +76,6 @@ export function useGuestList(code: string) {
         setState('ok');
       };
 
-      // 4. Live updates
       const id = noteIdRef.current;
       channel = supabase
         .channel(channelName(`guest-${id}`))
@@ -126,7 +122,6 @@ export function useGuestList(code: string) {
   const limitReached = limitHit || myCount >= LIMITS.guestItems;
   const full = items.length >= LIMITS.listItems;
 
-  // Returns true when the item was added
   const addItem = useCallback(
     async (text: string): Promise<boolean> => {
       const cleanText = text.trim();

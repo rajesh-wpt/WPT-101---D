@@ -5,19 +5,14 @@ import { colors } from '@/constants/theme';
 const EMAIL = 'contactus@whitepixeltechnologies.in';
 const WEBSITE = 'www.whitepixeltechnologies.in';
 
-// The real logo file must be at assets/images/wpt-logo.png
 export function WptLogo({ size = 40 }: { size?: number }) {
   return (
-    <Image
-      source={require('@/assets/images/wpt-logo.png')}
-      style={{ width: size, height: size, borderRadius: size * 0.2 }}
-      resizeMode="contain"
-      accessibilityLabel="White Pixel Technologies logo"
-    />
+    <View style={{ width: size, height: size, borderRadius: size * 0.2, backgroundColor: colors.brandNavy, alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ color: '#fff', fontWeight: '800', fontSize: size * 0.3 }}>WPT</Text>
+    </View>
   );
 }
 
-// Logo + app name, used on log in, sign up and About
 export function AppBrand() {
   return (
     <View style={styles.brand}>
