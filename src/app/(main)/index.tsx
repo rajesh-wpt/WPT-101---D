@@ -107,7 +107,7 @@ export default function NotesScreen() {
         visible={menuOpen}
         onClose={() => setMenuOpen(false)}
         items={[
-          { label: 'About', icon: 'info-outline', onPress: () => router.push('/about') },
+          { label: 'About', icon: 'info-outline', onPress: () => router.push({ pathname: '/about' }) },
           { label: 'Log out', icon: 'logout', onPress: () => void signOut() },
         ]}
       />

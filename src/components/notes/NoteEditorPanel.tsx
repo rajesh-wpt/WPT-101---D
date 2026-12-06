@@ -42,7 +42,7 @@ export function NoteEditorPanel({ id, type = 'text', wide, onClosed, onIdChange 
     try {
       await n.flush();
       const nid = await n.ensureCreated();
-      router.push(`/share/${nid}`);
+      router.push({ pathname: '/share/[id]', params: { id: nid } });
     } catch {
       // status banner already shows the problem
     }

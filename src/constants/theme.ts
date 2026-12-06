@@ -40,6 +40,7 @@ export const colors = {
   primary: '#2457D6',
   primaryPressed: '#1C45AD',
   primarySoft: '#E8EEFC',
+  primaryDisabled: '#B8C6EE',
 
   // Text
   text: '#1F1F1F',      // All main text (readable on all note colours)
@@ -64,6 +65,7 @@ export const colors = {
 
   // Overlay
   overlay: 'rgba(0,0,0,0.32)',
+  toast: '#202124',
 } as const;
 
 // ============================================================================
@@ -120,10 +122,14 @@ export const radius = {
 export const LIMITS = {
   title: 100,
   body: 10000,
+  item: 100,
   itemText: 100,
+  listItems: 100,
   maxItems: 100,
+  guestItems: 10,
   guestMaxItems: 10,
   guestName: 30,
+  name: 30,
   shareCodeLength: 8,
 } as const;
 
