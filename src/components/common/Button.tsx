@@ -35,7 +35,7 @@ export function Button({ label, onPress, variant = 'primary', disabled, loading,
       style={({ pressed }) => [
         styles.base,
         variant === 'primary' && { backgroundColor: pressed ? colors.primaryPressed : colors.primary },
-        variant === 'primary' && off && { backgroundColor: '#94A3B8' },
+        variant === 'primary' && off && { backgroundColor: colors.primaryDisabled },
         variant === 'secondary' && styles.secondary,
         variant === 'danger' && { backgroundColor: colors.danger },
         (variant === 'text' || variant === 'dangerText') && styles.textOnly,
